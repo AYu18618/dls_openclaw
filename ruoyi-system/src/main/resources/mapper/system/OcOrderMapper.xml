@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.OcOrderMapper">
+    
+    <resultMap type="OcOrder" id="OcOrderResult">
+        <result property="id"    column="id"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="userId"    column="user_id"    />
+        <result property="instanceId"    column="instance_id"    />
+        <result property="amount"    column="amount"    />
+        <result property="originalAmount"    column="original_amount"    />
+        <result property="discount"    column="discount"    />
+        <result property="platformFee"    column="platform_fee"    />
+        <result property="affiliateFee"    column="affiliate_fee"    />
+        <result property="creatorEarnings"    column="creator_earnings"    />
+        <result property="paymentMethod"    column="payment_method"    />
+        <result property="paymentId"    column="payment_id"    />
+        <result property="status"    column="status"    />
+        <result property="affiliateLinkId"    column="affiliate_link_id"    />
+        <result property="paidAt"    column="paid_at"    />
+        <result property="refundedAt"    column="refunded_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectOcOrderVo">
+        select id, order_no, user_id, instance_id, amount, original_amount, discount, platform_fee, affiliate_fee, creator_earnings, payment_method, payment_id, status, affiliate_link_id, paid_at, refunded_at, create_time, update_time from oc_order
+    </sql>
+
+    <select id="selectOcOrderList" parameterType="OcOrder" resultMap="OcOrderResult">
+        <include refid="selectOcOrderVo"/>
+        <where>  
+            <if test="orderNo != null  and orderNo != ''"> and order_no = #{orderNo}</if>
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+            <if test="instanceId != null  and instanceId != ''"> and instance_id = #{instanceId}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="originalAmount != null "> and original_amount = #{originalAmount}</if>
+            <if test="discount != null "> and discount = #{discount}</if>
+            <if test="platformFee != null "> and platform_fee = #{platformFee}</if>
+            <if test="affiliateFee != null "> and affiliate_fee = #{affiliateFee}</if>
+            <if test="creatorEarnings != null "> and creator_earnings = #{creatorEarnings}</if>
+            <if test="paymentMethod != null  and paymentMethod != ''"> and payment_method = #{paymentMethod}</if>
+            <if test="paymentId != null  and paymentId != ''"> and payment_id = #{paymentId}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="affiliateLinkId != null  and affiliateLinkId != ''"> and affiliate_link_id = #{affiliateLinkId}</if>
+            <if test="paidAt != null "> and paid_at = #{paidAt}</if>
+            <if test="refundedAt != null "> and refunded_at = #{refundedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectOcOrderById" parameterType="String" resultMap="OcOrderResult">
+        <include refid="selectOcOrderVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOcOrder" parameterType="OcOrder">
+        insert into oc_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="orderNo != null and orderNo != ''">order_no,</if>
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="instanceId != null and instanceId != ''">instance_id,</if>
+            <if test="amount != null">amount,</if>
+            <if test="originalAmount != null">original_amount,</if>
+            <if test="discount != null">discount,</if>
+            <if test="platformFee != null">platform_fee,</if>
+            <if test="affiliateFee != null">affiliate_fee,</if>
+            <if test="creatorEarnings != null">creator_earnings,</if>
+            <if test="paymentMethod != null and paymentMethod != ''">payment_method,</if>
+            <if test="paymentId != null">payment_id,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="affiliateLinkId != null">affiliate_link_id,</if>
+            <if test="paidAt != null">paid_at,</if>
+            <if test="refundedAt != null">refunded_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="orderNo != null and orderNo != ''">#{orderNo},</if>
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="instanceId != null and instanceId != ''">#{instanceId},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="originalAmount != null">#{originalAmount},</if>
+            <if test="discount != null">#{discount},</if>
+            <if test="platformFee != null">#{platformFee},</if>
+            <if test="affiliateFee != null">#{affiliateFee},</if>
+            <if test="creatorEarnings != null">#{creatorEarnings},</if>
+            <if test="paymentMethod != null and paymentMethod != ''">#{paymentMethod},</if>
+            <if test="paymentId != null">#{paymentId},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="affiliateLinkId != null">#{affiliateLinkId},</if>
+            <if test="paidAt != null">#{paidAt},</if>
+            <if test="refundedAt != null">#{refundedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateOcOrder" parameterType="OcOrder">
+        update oc_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no = #{orderNo},</if>
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="instanceId != null and instanceId != ''">instance_id = #{instanceId},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="originalAmount != null">original_amount = #{originalAmount},</if>
+            <if test="discount != null">discount = #{discount},</if>
+            <if test="platformFee != null">platform_fee = #{platformFee},</if>
+            <if test="affiliateFee != null">affiliate_fee = #{affiliateFee},</if>
+            <if test="creatorEarnings != null">creator_earnings = #{creatorEarnings},</if>
+            <if test="paymentMethod != null and paymentMethod != ''">payment_method = #{paymentMethod},</if>
+            <if test="paymentId != null">payment_id = #{paymentId},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="affiliateLinkId != null">affiliate_link_id = #{affiliateLinkId},</if>
+            <if test="paidAt != null">paid_at = #{paidAt},</if>
+            <if test="refundedAt != null">refunded_at = #{refundedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOcOrderById" parameterType="String">
+        delete from oc_order where id = #{id}
+    </delete>
+
+    <delete id="deleteOcOrderByIds" parameterType="String">
+        delete from oc_order where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

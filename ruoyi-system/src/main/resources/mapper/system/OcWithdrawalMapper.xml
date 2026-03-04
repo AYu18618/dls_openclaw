@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.OcWithdrawalMapper">
+    
+    <resultMap type="OcWithdrawal" id="OcWithdrawalResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="amount"    column="amount"    />
+        <result property="fee"    column="fee"    />
+        <result property="actualAmount"    column="actual_amount"    />
+        <result property="method"    column="method"    />
+        <result property="accountInfo"    column="account_info"    />
+        <result property="status"    column="status"    />
+        <result property="rejectReason"    column="reject_reason"    />
+        <result property="processedAt"    column="processed_at"    />
+        <result property="completedAt"    column="completed_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectOcWithdrawalVo">
+        select id, user_id, amount, fee, actual_amount, method, account_info, status, reject_reason, processed_at, completed_at, create_time, update_time from oc_withdrawal
+    </sql>
+
+    <select id="selectOcWithdrawalList" parameterType="OcWithdrawal" resultMap="OcWithdrawalResult">
+        <include refid="selectOcWithdrawalVo"/>
+        <where>  
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="fee != null "> and fee = #{fee}</if>
+            <if test="actualAmount != null "> and actual_amount = #{actualAmount}</if>
+            <if test="method != null  and method != ''"> and method = #{method}</if>
+            <if test="accountInfo != null  and accountInfo != ''"> and account_info = #{accountInfo}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="rejectReason != null  and rejectReason != ''"> and reject_reason = #{rejectReason}</if>
+            <if test="processedAt != null "> and processed_at = #{processedAt}</if>
+            <if test="completedAt != null "> and completed_at = #{completedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectOcWithdrawalById" parameterType="String" resultMap="OcWithdrawalResult">
+        <include refid="selectOcWithdrawalVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOcWithdrawal" parameterType="OcWithdrawal">
+        insert into oc_withdrawal
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="amount != null">amount,</if>
+            <if test="fee != null">fee,</if>
+            <if test="actualAmount != null">actual_amount,</if>
+            <if test="method != null and method != ''">method,</if>
+            <if test="accountInfo != null and accountInfo != ''">account_info,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="rejectReason != null">reject_reason,</if>
+            <if test="processedAt != null">processed_at,</if>
+            <if test="completedAt != null">completed_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="fee != null">#{fee},</if>
+            <if test="actualAmount != null">#{actualAmount},</if>
+            <if test="method != null and method != ''">#{method},</if>
+            <if test="accountInfo != null and accountInfo != ''">#{accountInfo},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="rejectReason != null">#{rejectReason},</if>
+            <if test="processedAt != null">#{processedAt},</if>
+            <if test="completedAt != null">#{completedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateOcWithdrawal" parameterType="OcWithdrawal">
+        update oc_withdrawal
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="fee != null">fee = #{fee},</if>
+            <if test="actualAmount != null">actual_amount = #{actualAmount},</if>
+            <if test="method != null and method != ''">method = #{method},</if>
+            <if test="accountInfo != null and accountInfo != ''">account_info = #{accountInfo},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="processedAt != null">processed_at = #{processedAt},</if>
+            <if test="completedAt != null">completed_at = #{completedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOcWithdrawalById" parameterType="String">
+        delete from oc_withdrawal where id = #{id}
+    </delete>
+
+    <delete id="deleteOcWithdrawalByIds" parameterType="String">
+        delete from oc_withdrawal where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

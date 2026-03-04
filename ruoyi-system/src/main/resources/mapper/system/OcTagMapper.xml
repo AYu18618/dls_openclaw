@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.OcTagMapper">
+    
+    <resultMap type="OcTag" id="OcTagResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="slug"    column="slug"    />
+        <result property="count"    column="count"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectOcTagVo">
+        select id, name, slug, count, create_time from oc_tag
+    </sql>
+
+    <select id="selectOcTagList" parameterType="OcTag" resultMap="OcTagResult">
+        <include refid="selectOcTagVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="slug != null  and slug != ''"> and slug = #{slug}</if>
+            <if test="count != null "> and count = #{count}</if>
+        </where>
+    </select>
+    
+    <select id="selectOcTagById" parameterType="String" resultMap="OcTagResult">
+        <include refid="selectOcTagVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOcTag" parameterType="OcTag">
+        insert into oc_tag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="slug != null and slug != ''">slug,</if>
+            <if test="count != null">count,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="slug != null and slug != ''">#{slug},</if>
+            <if test="count != null">#{count},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateOcTag" parameterType="OcTag">
+        update oc_tag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="slug != null and slug != ''">slug = #{slug},</if>
+            <if test="count != null">count = #{count},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOcTagById" parameterType="String">
+        delete from oc_tag where id = #{id}
+    </delete>
+
+    <delete id="deleteOcTagByIds" parameterType="String">
+        delete from oc_tag where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

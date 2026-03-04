@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.OcUserMapper">
+    
+    <resultMap type="OcUser" id="OcUserResult">
+        <result property="id"    column="id"    />
+        <result property="email"    column="email"    />
+        <result property="password"    column="password"    />
+        <result property="name"    column="name"    />
+        <result property="avatar"    column="avatar"    />
+        <result property="bio"    column="bio"    />
+        <result property="role"    column="role"    />
+        <result property="membershipLevel"    column="membership_level"    />
+        <result property="membershipExpireAt"    column="membership_expire_at"    />
+        <result property="balance"    column="balance"    />
+        <result property="totalEarnings"    column="total_earnings"    />
+        <result property="isVerified"    column="is_verified"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectOcUserVo">
+        select id, email, password, name, avatar, bio, role, membership_level, membership_expire_at, balance, total_earnings, is_verified, create_time, update_time from oc_user
+    </sql>
+
+    <select id="selectOcUserList" parameterType="OcUser" resultMap="OcUserResult">
+        <include refid="selectOcUserVo"/>
+        <where>  
+            <if test="email != null  and email != ''"> and email = #{email}</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="avatar != null  and avatar != ''"> and avatar = #{avatar}</if>
+            <if test="bio != null  and bio != ''"> and bio = #{bio}</if>
+            <if test="role != null  and role != ''"> and role = #{role}</if>
+            <if test="membershipLevel != null  and membershipLevel != ''"> and membership_level = #{membershipLevel}</if>
+            <if test="membershipExpireAt != null "> and membership_expire_at = #{membershipExpireAt}</if>
+            <if test="balance != null "> and balance = #{balance}</if>
+            <if test="totalEarnings != null "> and total_earnings = #{totalEarnings}</if>
+            <if test="isVerified != null "> and is_verified = #{isVerified}</if>
+        </where>
+    </select>
+    
+    <select id="selectOcUserById" parameterType="String" resultMap="OcUserResult">
+        <include refid="selectOcUserVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOcUser" parameterType="OcUser">
+        insert into oc_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="email != null and email != ''">email,</if>
+            <if test="password != null and password != ''">password,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="bio != null">bio,</if>
+            <if test="role != null and role != ''">role,</if>
+            <if test="membershipLevel != null and membershipLevel != ''">membership_level,</if>
+            <if test="membershipExpireAt != null">membership_expire_at,</if>
+            <if test="balance != null">balance,</if>
+            <if test="totalEarnings != null">total_earnings,</if>
+            <if test="isVerified != null">is_verified,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="email != null and email != ''">#{email},</if>
+            <if test="password != null and password != ''">#{password},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="bio != null">#{bio},</if>
+            <if test="role != null and role != ''">#{role},</if>
+            <if test="membershipLevel != null and membershipLevel != ''">#{membershipLevel},</if>
+            <if test="membershipExpireAt != null">#{membershipExpireAt},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="totalEarnings != null">#{totalEarnings},</if>
+            <if test="isVerified != null">#{isVerified},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateOcUser" parameterType="OcUser">
+        update oc_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="email != null and email != ''">email = #{email},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="bio != null">bio = #{bio},</if>
+            <if test="role != null and role != ''">role = #{role},</if>
+            <if test="membershipLevel != null and membershipLevel != ''">membership_level = #{membershipLevel},</if>
+            <if test="membershipExpireAt != null">membership_expire_at = #{membershipExpireAt},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="totalEarnings != null">total_earnings = #{totalEarnings},</if>
+            <if test="isVerified != null">is_verified = #{isVerified},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOcUserById" parameterType="String">
+        delete from oc_user where id = #{id}
+    </delete>
+
+    <delete id="deleteOcUserByIds" parameterType="String">
+        delete from oc_user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

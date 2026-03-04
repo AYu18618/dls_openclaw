@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.OcInstanceTagMapper">
+    
+    <resultMap type="OcInstanceTag" id="OcInstanceTagResult">
+        <result property="instanceId"    column="instance_id"    />
+        <result property="tagId"    column="tag_id"    />
+    </resultMap>
+
+    <sql id="selectOcInstanceTagVo">
+        select instance_id, tag_id from oc_instance_tag
+    </sql>
+
+    <select id="selectOcInstanceTagList" parameterType="OcInstanceTag" resultMap="OcInstanceTagResult">
+        <include refid="selectOcInstanceTagVo"/>
+        <where>  
+        </where>
+    </select>
+    
+    <select id="selectOcInstanceTagByInstanceId" parameterType="String" resultMap="OcInstanceTagResult">
+        <include refid="selectOcInstanceTagVo"/>
+        where instance_id = #{instanceId}
+    </select>
+
+    <insert id="insertOcInstanceTag" parameterType="OcInstanceTag">
+        insert into oc_instance_tag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="instanceId != null">instance_id,</if>
+            <if test="tagId != null">tag_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="instanceId != null">#{instanceId},</if>
+            <if test="tagId != null">#{tagId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateOcInstanceTag" parameterType="OcInstanceTag">
+        update oc_instance_tag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tagId != null">tag_id = #{tagId},</if>
+        </trim>
+        where instance_id = #{instanceId}
+    </update>
+
+    <delete id="deleteOcInstanceTagByInstanceId" parameterType="String">
+        delete from oc_instance_tag where instance_id = #{instanceId}
+    </delete>
+
+    <delete id="deleteOcInstanceTagByInstanceIds" parameterType="String">
+        delete from oc_instance_tag where instance_id in 
+        <foreach item="instanceId" collection="array" open="(" separator="," close=")">
+            #{instanceId}
+        </foreach>
+    </delete>
+</mapper>
